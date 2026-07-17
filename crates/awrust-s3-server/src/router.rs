@@ -36,6 +36,15 @@ pub(crate) fn build(store: Arc<dyn Store>) -> (VhostService<Router>, SocketAddr)
                 .get(handlers::get_bucket)
                 .post(handlers::post_bucket),
         )
+        // S3 allows a trailing slash on bucket operations.
+        .route(
+            "/:bucket/",
+            put(handlers::create_bucket)
+                .head(handlers::head_bucket)
+                .delete(handlers::delete_bucket)
+                .get(handlers::get_bucket)
+                .post(handlers::post_bucket),
+        )
         .route(
             "/:bucket/*key",
             put(handlers::put_object_or_part)
